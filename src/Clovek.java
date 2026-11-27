@@ -33,7 +33,6 @@ public class Clovek implements Comparable<Clovek> {
         new Clovek("Bob", "Michalovsky"),
         new intern("Adam", "Michalovsky"),
         new Clovek("Pavel", "Chalupa"),
-        new Manager("Michal", "Brink", lide)
         };
 
         Arrays.sort(lide);
