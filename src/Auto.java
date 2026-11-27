@@ -23,7 +23,6 @@ public class Auto implements Comparable<Auto>{
         };
 
 
-
         vypis(auticka);
 
         boolean potrebovalJsemNecoProhodit = true;
