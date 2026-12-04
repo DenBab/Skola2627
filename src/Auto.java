@@ -16,30 +16,88 @@ public class Auto implements Comparable<Auto>{
     }
 
     public static void main(String[] args) {
+
+
+
         Auto[] auticka = {
                 new Auto("Fareri", 150,5),
                 new Auto("Wolkswagen", 210,2),
-                new Auto("Mercades", 300,1.2)
+                new Auto("Mercades", 300,1.2),
+                new Auto("Mclaren", 100,3),
+                new Auto("Skoda", 202,3.2),
+                new Auto("Tojono", 155,2)
         };
 
+        int pozicNejm = najdiPoziciNejmensihoPodleRychlosti(auticka);
 
         vypis(auticka);
 
-        boolean potrebovalJsemNecoProhodit = true;
+        vypisNejmensiPodleRychlosti(auticka, pozicNejm);
 
-        while (potrebovalJsemNecoProhodit){
-            System.out.println("cyklus");
-            potrebovalJsemNecoProhodit
+
+        for (int i = 0; i < auticka.length; i++) {
+            int x = najdiPoziciNejmensihoPodleJmena(auticka, i);
+            prohod(auticka, i, x);
         }
 
-        prohod(auticka, 0, 1);
-
         vypis(auticka);
+
+
+
+//        vypisNejmensiPodleJmena(auticka, pozicNejm);
+
+//        vypis(auticka);
+//
+//        boolean potrebovalJsemNecoProhodit = true;
+//
+//        while (potrebovalJsemNecoProhodit){
+//            System.out.println("cyklus");
+//        }
+//
+//        prohod(auticka, 0, 1);
+//
+//        vypis(auticka);
+
+
+
+
+    }
+
+    private static int najdiPoziciNejmensihoPodleJmena(Auto[] auticka, int zacniZ) {
+        int pozicNejm = zacniZ;
+        for (int i = zacniZ; i < auticka.length; i++) {
+            if (auticka[pozicNejm].jméno.compareTo(auticka[i].jméno) > 0){
+                pozicNejm = i;
+    }
+}
+        return pozicNejm;
+    }
+
+    private static void vypisNejmensiPodleJmena(Auto[] auticka, int pozicNejm) {
+        System.out.println("Nejmensi podle jmena je " + auticka[pozicNejm].jméno + " a jeho pozice je " + (pozicNejm + 1));
+    }
+
+    private static void vypisNejmensiPodleRychlosti(Auto[] auticka, int pozicNejm) {
+        System.out.println("Nejpomalejsi auto: " + auticka[pozicNejm].jméno + " na pozici " + (pozicNejm + 1));
+    }
+
+    private static int najdiPoziciNejmensihoPodleRychlosti(Auto[] auticka) {
+        int pozicNejm = 0;
+        int nejmensiRychlost = 9999;
+
+        for (int i = 0; i < auticka.length; i++) {
+            if (auticka[i].maxRychlost < nejmensiRychlost){
+                nejmensiRychlost = auticka[i].maxRychlost;
+                pozicNejm = i;
+            }
+        }
+        return pozicNejm;
     }
 
     private static void prohod(Auto[] auticka, int x, int y) {
+
         Auto c;
-        c = auticka[0];
+        c = auticka[x];
         auticka[x] = auticka[y];
         auticka[y] = c;
     }
@@ -50,15 +108,19 @@ public class Auto implements Comparable<Auto>{
         }
     }
 
+
+
+
+
     @Override
     public int compareTo(Auto o) {
-        if (this.maxRychlost > o.maxRychlost){
-            return -1;
-        } else if (this. maxRychlost < o.maxRychlost) {
-            return 1;
+        int porovnani= jméno.compareTo(o.jméno);
+
+        if(porovnani == 0){
+            porovnani = jméno.compareTo(o.jméno);
         }
 
-        return 0;
+        return porovnani;
     }
 }
 
